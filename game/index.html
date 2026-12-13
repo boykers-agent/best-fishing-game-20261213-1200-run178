@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Tide — a lagoon fishing day</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="lantern">🏮</span><div><h1>Lantern Tide</h1><p id="subtitle">one lagoon, one rod, one long bright day</p></div></div>
+    <div class="stat"><label>DAY</label><b id="st-day">1</b></div>
+    <div class="stat"><label>CLOCK</label><b id="st-clock">06:00</b></div>
+    <div class="stat"><label>WEATHER</label><b id="st-weather">☀ Sunny</b></div>
+    <div class="stat gold"><label>COINS</label><b id="st-coins">◉ 40</b></div>
+    <div class="stat"><label>CREEL</label><b id="st-creel">0 fish · 0 kg</b></div>
+    <div class="stat"><label>LEVEL</label><b id="st-level">Lv 1</b><div class="xpbar"><i id="xp-fill"></i></div></div>
+    <div class="stat"><label>STREAK</label><b id="st-streak">—</b></div>
+  </header>
+
+  <main id="stage">
+    <section id="pond-wrap">
+      <canvas id="pond" aria-label="Lantern Tide fishing lagoon: hold to charge a cast, release to throw, strike when the bobber plunges, then reel while watching line tension"></canvas>
+      <div id="banner" class="hidden"></div>
+      <div id="tension-wrap" class="hidden">
+        <div class="tension-labels"><span>SLACK</span><b id="tension-title">LINE TENSION</b><span>SNAP!</span></div>
+        <div id="tension-track"><div id="tension-zone"></div><div id="tension-fill"></div><div id="tension-needle"></div></div>
+        <div id="fight-line">fish 18.0 m out · stamina ▓▓▓▓▓▓▓░░░</div>
+      </div>
+      <div id="power-wrap" class="hidden">
+        <div class="tension-labels"><span>SHORT</span><b>CAST POWER</b><span>FAR BANK</span></div>
+        <div id="power-track"><div id="power-sweet"></div><div id="power-fill"></div></div>
+      </div>
+      <div id="catch-card" class="hidden"></div>
+      <div id="overlay" class="hidden"></div>
+    </section>
+
+    <aside id="panel">
+      <nav id="tabs">
+        <button data-tab="log" class="active">📖 Log</button>
+        <button data-tab="shop">🛒 Shop</button>
+        <button data-tab="quests">🎯 Quests</button>
+        <button data-tab="species">🐠 Species</button>
+      </nav>
+      <div id="tab-body"></div>
+      <div id="tackle-box">
+        <h3>Tackle</h3>
+        <div id="tackle-lines"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer id="controls">
+    <div id="bait-row" aria-label="choose bait"></div>
+    <div id="depth-box">DEPTH <b id="depth-name">Mid-water</b><span> W/S or ↑/↓</span></div>
+    <button id="action-btn">🎣 HOLD TO CAST</button>
+    <div id="hint">Hold <b>SPACE</b> to charge · release to cast · strike on the plunge · ease off on surges</div>
+    <button id="help-btn" class="small">? Help</button>
+    <button id="mute-btn" class="small">🔊</button>
+  </footer>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
